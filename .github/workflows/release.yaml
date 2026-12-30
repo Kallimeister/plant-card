@@ -1,0 +1,30 @@
+# Started by hand: Actions > Release > Run workflow, on branch "main".
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, for example 1.0.1
+        required: true
+      notes:
+        description: Release notes (Markdown)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          grep -q "plant-card.js V$VERSION loaded" plant-card.js || { echo "::error::plant-card.js is not version $VERSION"; exit 1; }
+          printf '%s\n' "$NOTES" > /tmp/notes.md
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file /tmp/notes.md --latest plant-card.js
