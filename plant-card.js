@@ -1,5 +1,5 @@
 // Visible load hint:
-console.log("✅ plant-card.js V1.0.0 loaded");
+console.log("✅ plant-card.js V1.0.1 loaded");
 
 /* ========== small helpers ========== */
 // Escape HTML to avoid accidental injection in labels/values.
@@ -19,6 +19,8 @@ function detectLang(hass) {
 const STRINGS = {
   en: {
     title_default: "Plant Dashboard",
+    successor: "This card has a successor: Plant Manager. This card keeps working, switching is optional.",
+    successor_link: "More about Plant Manager",
     header_moisture: "Moisture",
     header_temperature: "Temperature",
     header_light: "Light",
@@ -85,6 +87,8 @@ const STRINGS = {
     }
   },
   de: {
+    successor: "Für diese Karte gibt es einen Nachfolger: den Plant Manager. Diese Karte funktioniert weiter, der Umstieg ist freiwillig.",
+    successor_link: "Mehr zum Plant Manager",
     title_default: "Pflanzenkarte",
     header_moisture: "Feuchtigkeit",
     header_temperature: "Temperatur",
@@ -788,6 +792,8 @@ class PlantCardEditor extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         .wrap { padding: 10px 8px 14px; color: var(--primary-text-color); }
+        .successor { padding: 10px 12px; margin-bottom: 12px; border-left: 4px solid var(--info-color, #039be5); background: var(--secondary-background-color); }
+        .successor a { color: var(--primary-color); white-space: nowrap; }
         .hr { height:1px; background: var(--divider-color,#ddd); margin: 10px 0; }
         .sectionLabel { font-weight: 600; margin: 8px 0 4px; opacity:.85; }
         .fields2 { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin: 4px 0 8px; }
@@ -851,6 +857,10 @@ class PlantCardEditor extends HTMLElement {
       </style>
 
       <div class="wrap">
+        <div class="successor">
+          ${esc(t(H,"successor"))}
+          <a href="https://github.com/Kallimeister/plant-manager" target="_blank" rel="noopener noreferrer">${esc(t(H,"successor_link"))}</a>
+        </div>
         <div id="top"></div>
 
         <div class="btns" style="margin:8px 0;">

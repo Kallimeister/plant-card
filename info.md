@@ -1,5 +1,7 @@
 # Plant Card
 
+**Successor / Nachfolger: [Plant Manager](https://github.com/Kallimeister/plant-manager)**
+
 A flexible multi-plant Lovelace card with:
 - device auto-evaluate & entity fill
 - thresholds with single/double chevrons under units

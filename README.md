@@ -1,5 +1,10 @@
 # Plant Card
 
+> [!IMPORTANT]
+> **This card has a successor: [Plant Manager](https://github.com/Kallimeister/plant-manager).** It brings an integration with one device per plant, limits per species, picture upload and a new card. Plant Card keeps working, but is no longer developed. Switching is optional, see [Coming from Plant Card](https://github.com/Kallimeister/plant-manager#coming-from-plant-card-100).
+>
+> **Für diese Karte gibt es einen Nachfolger: den [Plant Manager](https://github.com/Kallimeister/plant-manager/blob/main/README.de.md).** Plant Card funktioniert weiter, wird aber nicht weiterentwickelt. Der Umstieg ist freiwillig, siehe [Umstieg von Plant Card](https://github.com/Kallimeister/plant-manager/blob/main/README.de.md#umstieg-von-plant-card-100).
+
 A custom Lovelace card for Home Assistant to monitor and manage multiple plants in one dashboard card. Easily link devices, auto-fill sensor entities, set thresholds for each metric, and optionally display plant images with a lightbox preview.
 
 ---
