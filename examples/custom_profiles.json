@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "battery_warn": 10
+  },
+  "profiles": {
+    "Epipremnum aureum": {
+      "moisture": {
+        "min": 25,
+        "max": 60
+      },
+      "conduct": {
+        "min": 200,
+        "max": 1200
+      },
+      "temp": {
+        "min": 15,
+        "max": 28
+      },
+      "light": {
+        "min": 50,
+        "max": 2000
+      }
+    }
+  }
+}

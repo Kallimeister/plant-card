@@ -1,0 +1,478 @@
+{
+  "de": {
+    "name": "Deutsch",
+    "card": {
+      "lbl_title": "Kartentitel",
+      "title": "Pflanzen",
+      "show_title": "Kartentitel anzeigen",
+      "show_header": "Kopfzeile anzeigen",
+      "show_images": "Bilder anzeigen",
+      "hide_empty": "Pflanzen ohne bekannte Entitäten ausblenden",
+      "show_location": "Standort anzeigen",
+      "show_species": "Art anzeigen",
+      "add_plant": "+ Pflanze hinzufügen",
+      "remove": "Entfernen",
+      "plant": "Pflanze",
+      "base_entity_hint": "Basis-Entität (optional, leitet *_moisture/_temp/_light/_conduct/_battery ab)",
+      "lbl_device": "Gerät",
+      "lbl_moisture": "Feuchtigkeits-Entität (überschreiben)",
+      "lbl_temp": "Temperatur-Entität (überschreiben)",
+      "lbl_light": "Licht-Entität (überschreiben)",
+      "lbl_conduct": "Leitfähigkeits-Entität (überschreiben)",
+      "lbl_battery": "Batterie-Entität (überschreiben)",
+      "meta_name": "Name (optional)",
+      "meta_location": "Standort",
+      "meta_image": "Eigenes Bild (leer: Bild der Pflanze)",
+      "hdr_moisture": "Feuchtigkeit",
+      "hdr_temp": "Temperatur",
+      "hdr_light": "Licht",
+      "hdr_conduct": "Leitfähigkeit",
+      "hdr_battery": "Batterie",
+      "icon_colors": "Icon-Farben",
+      "color_moisture": "Farbe Feuchtigkeits-Icon",
+      "color_temp": "Farbe Temperatur-Icon",
+      "color_light": "Farbe Licht-Icon",
+      "color_conduct": "Farbe Leitfähigkeits-Icon",
+      "color_battery": "Farbe Batterie-Icon",
+      "show_details": "Details anzeigen",
+      "hide_details": "Details ausblenden",
+      "move_up": "Nach oben",
+      "move_down": "Nach unten",
+      "collapse_all": "Alle einklappen",
+      "expand_all": "Alle ausklappen"
+    },
+    "integration": {
+      "title": "Plant Manager",
+      "config": {
+        "flow_title": "{name}",
+        "step": {
+          "plant": {
+            "title": "Pflanzensensor gefunden: {name}",
+            "description": "Dieser Sensor gehört noch zu keiner Pflanze. Lege hier die Pflanze dazu an.",
+            "data": {
+              "entry": "Eintrag",
+              "name": "Name",
+              "species": "Art (lateinischer Name)",
+              "image_upload": "Bild hochladen",
+              "image_path": "Vorhandenes Bild",
+              "location_note": "Standort",
+              "src_moisture": "Quelle Feuchtigkeit",
+              "src_conduct": "Quelle Leitfähigkeit",
+              "src_temp": "Quelle Temperatur",
+              "src_light": "Quelle Licht",
+              "src_battery": "Quelle Batterie"
+            },
+            "data_description": {
+              "species": "Zum Suchen tippen. Eine unbekannte Art wird bei Open Plantbook gesucht, wenn der Zugang in den Einstellungen hinterlegt ist.",
+              "image_upload": "JPEG, PNG, WebP oder GIF. Das Bild wird verkleinert und ohne Aufnahmeort in Home Assistant gespeichert. Es ersetzt das bisherige Bild.",
+              "image_path": "Bild aus dem Bilderordner oder eigener Pfad, zum Beispiel /local/plant-pictures/monstera.png. Leeren entfernt das Bild."
+            }
+          },
+          "plantbook": {
+            "title": "Art bei Open Plantbook auswählen",
+            "description": "{count} Treffer für „{search}“. Die Grenzwerte der gewählten Art werden in deine Datei mit eigenen Arten übernommen. Quelle: [Open Plantbook]({url})",
+            "data": {
+              "pid": "Art"
+            },
+            "data_description": {
+              "pid": "Zum Suchen tippen."
+            }
+          }
+        },
+        "error": {
+          "name_required": "Bitte einen Namen eingeben.",
+          "species_required": "Bitte eine Art auswählen.",
+          "species_unknown": "Diese Art ist nicht bekannt. Lege sie in den Einstellungen der Integration an oder hinterlege dort einen Zugang zu Open Plantbook.",
+          "species_not_found": "Dazu gibt es bei Open Plantbook keinen Treffer.",
+          "custom_db_unreadable": "Die Datei mit eigenen Arten ist nicht lesbar und wurde nicht verändert. Bitte prüfe sie auf Tippfehler.",
+          "plantbook_auth": "Open Plantbook hat den Zugang abgelehnt. Bitte Client-ID und Client-Secret prüfen.",
+          "plantbook_rate_limit": "Open Plantbook lässt gerade keine weiteren Abfragen zu. Bitte später erneut versuchen.",
+          "plantbook_unreachable": "Open Plantbook ist gerade nicht erreichbar.",
+          "picture_invalid": "Diese Datei ist kein lesbares Bild. Bitte wähle ein JPEG, PNG, WebP oder GIF."
+        },
+        "abort": {
+          "already_configured": "Dieser Sensor wird schon verwendet oder ignoriert.",
+          "already_in_progress": "Dieser Sensor wird gerade schon eingerichtet.",
+          "no_device": "Der Sensor ist nicht mehr vorhanden.",
+          "plant_added": "Die Pflanze „{name}“ wurde angelegt."
+        }
+      },
+      "config_subentries": {
+        "plant": {
+          "entry_type": "Pflanze",
+          "initiate_flow": {
+            "user": "Pflanze hinzufügen",
+            "reconfigure": "Pflanze bearbeiten"
+          },
+          "step": {
+            "user": {
+              "title": "Pflanze hinzufügen",
+              "description": "Mit einem Sensorgerät werden Name, Standort und Quellen vorgeschlagen. Ohne Gerät trägst du alles von Hand ein.",
+              "data": {
+                "source_device": "Sensorgerät"
+              }
+            },
+            "plant": {
+              "title": "Pflanze",
+              "data": {
+                "name": "Name",
+                "species": "Art (lateinischer Name)",
+                "image_upload": "Bild hochladen",
+                "image_path": "Vorhandenes Bild",
+                "location_note": "Standort",
+                "src_moisture": "Quelle Feuchtigkeit",
+                "src_conduct": "Quelle Leitfähigkeit",
+                "src_temp": "Quelle Temperatur",
+                "src_light": "Quelle Licht",
+                "src_battery": "Quelle Batterie"
+              },
+              "data_description": {
+                "species": "Zum Suchen tippen. Eine unbekannte Art wird bei Open Plantbook gesucht, wenn der Zugang in den Einstellungen hinterlegt ist.",
+                "image_upload": "JPEG, PNG, WebP oder GIF. Das Bild wird verkleinert und ohne Aufnahmeort in Home Assistant gespeichert. Es ersetzt das bisherige Bild.",
+                "image_path": "Bild aus dem Bilderordner oder eigener Pfad, zum Beispiel /local/plant-pictures/monstera.png. Leeren entfernt das Bild."
+              }
+            },
+            "plantbook": {
+              "title": "Art bei Open Plantbook auswählen",
+              "description": "{count} Treffer für „{search}“. Die Grenzwerte der gewählten Art werden in deine Datei mit eigenen Arten übernommen. Quelle: [Open Plantbook]({url})",
+              "data": {
+                "pid": "Art"
+              },
+              "data_description": {
+                "pid": "Zum Suchen tippen."
+              }
+            }
+          },
+          "error": {
+            "name_required": "Bitte einen Namen eingeben.",
+            "species_required": "Bitte eine Art auswählen.",
+            "species_unknown": "Diese Art ist nicht bekannt. Lege sie in den Einstellungen der Integration an oder hinterlege dort einen Zugang zu Open Plantbook.",
+            "species_not_found": "Dazu gibt es bei Open Plantbook keinen Treffer.",
+            "custom_db_unreadable": "Die Datei mit eigenen Arten ist nicht lesbar und wurde nicht verändert. Bitte prüfe sie auf Tippfehler.",
+            "plantbook_auth": "Open Plantbook hat den Zugang abgelehnt. Bitte Client-ID und Client-Secret prüfen.",
+            "plantbook_rate_limit": "Open Plantbook lässt gerade keine weiteren Abfragen zu. Bitte später erneut versuchen.",
+            "plantbook_unreachable": "Open Plantbook ist gerade nicht erreichbar.",
+            "picture_invalid": "Diese Datei ist kein lesbares Bild. Bitte wähle ein JPEG, PNG, WebP oder GIF."
+          },
+          "abort": {
+            "reconfigure_successful": "Die Pflanze wurde gespeichert."
+          }
+        }
+      },
+      "options": {
+        "step": {
+          "init": {
+            "title": "Plant Manager",
+            "menu_options": {
+              "settings": "Einstellungen",
+              "add_species": "Art anlegen oder ändern"
+            }
+          },
+          "settings": {
+            "title": "Einstellungen",
+            "description": "Mit einem kostenlosen Zugang zu [Open Plantbook]({url}) kannst du dort nach Arten suchen und ihre Grenzwerte übernehmen. Beide Felder sind freiwillig.",
+            "data": {
+              "custom_db_path": "Datei mit eigenen Arten",
+              "image_base_dir": "Bilderordner",
+              "plantbook_client_id": "Open Plantbook: Client-ID",
+              "plantbook_client_secret": "Open Plantbook: Client-Secret"
+            }
+          },
+          "add_species": {
+            "title": "Art anlegen oder ändern",
+            "description": "Grenzwerte je Messwert. Leere Felder werden nicht geprüft.",
+            "data": {
+              "species": "Name der Art (lateinisch)",
+              "moisture_low1": "Feuchtigkeit (%): zu niedrig unter",
+              "moisture_low2": "Feuchtigkeit (%): kritisch niedrig unter",
+              "moisture_high1": "Feuchtigkeit (%): zu hoch über",
+              "moisture_high2": "Feuchtigkeit (%): kritisch hoch über",
+              "conduct_low1": "Leitfähigkeit (µS/cm): zu niedrig unter",
+              "conduct_low2": "Leitfähigkeit (µS/cm): kritisch niedrig unter",
+              "conduct_high1": "Leitfähigkeit (µS/cm): zu hoch über",
+              "conduct_high2": "Leitfähigkeit (µS/cm): kritisch hoch über",
+              "temp_low1": "Temperatur (°C): zu niedrig unter",
+              "temp_low2": "Temperatur (°C): kritisch niedrig unter",
+              "temp_high1": "Temperatur (°C): zu hoch über",
+              "temp_high2": "Temperatur (°C): kritisch hoch über",
+              "light_low1": "Licht (lx): zu niedrig unter",
+              "light_low2": "Licht (lx): kritisch niedrig unter",
+              "light_high1": "Licht (lx): zu hoch über",
+              "light_high2": "Licht (lx): kritisch hoch über"
+            }
+          }
+        },
+        "error": {
+          "species_required": "Bitte einen Namen für die Art eingeben.",
+          "custom_db_unreadable": "Die Datei mit eigenen Arten ist nicht lesbar und wurde nicht verändert. Bitte prüfe sie auf Tippfehler.",
+          "plantbook_auth": "Open Plantbook hat den Zugang abgelehnt. Bitte Client-ID und Client-Secret prüfen.",
+          "plantbook_rate_limit": "Open Plantbook lässt gerade keine weiteren Abfragen zu. Bitte später erneut versuchen.",
+          "plantbook_unreachable": "Open Plantbook ist gerade nicht erreichbar."
+        }
+      },
+      "issues": {
+        "custom_profiles_invalid": {
+          "title": "Fehler in der Datei mit eigenen Pflanzenarten",
+          "description": "In `{path}` wurden fehlerhafte Einträge ausgelassen: {problems}. Alle anderen Arten funktionieren weiter. Korrigiere die Datei und lade die Integration neu."
+        }
+      },
+      "entity": {
+        "sensor": {
+          "battery": {
+            "name": "Batterie"
+          },
+          "moisture": {
+            "name": "Feuchtigkeit"
+          },
+          "conduct": {
+            "name": "Leitfähigkeit"
+          },
+          "temp": {
+            "name": "Temperatur"
+          },
+          "light": {
+            "name": "Licht"
+          }
+        }
+      }
+    }
+  },
+  "en": {
+    "name": "English",
+    "card": {
+      "lbl_title": "Card title",
+      "title": "Plants",
+      "show_title": "Show title",
+      "show_header": "Show header",
+      "show_images": "Show images",
+      "hide_empty": "Hide plants with no known entities",
+      "show_location": "Show location",
+      "show_species": "Show species",
+      "add_plant": "+ Add plant",
+      "remove": "Remove",
+      "plant": "Plant",
+      "base_entity_hint": "Base entity (optional, auto-derive *_moisture/_temp/_light/_conduct/_battery)",
+      "lbl_device": "Device",
+      "lbl_moisture": "Moisture entity (override)",
+      "lbl_temp": "Temperature entity (override)",
+      "lbl_light": "Light entity (override)",
+      "lbl_conduct": "Conductivity entity (override)",
+      "lbl_battery": "Battery entity (override)",
+      "meta_name": "Name (optional)",
+      "meta_location": "Location",
+      "meta_image": "Own picture (empty: picture of the plant)",
+      "hdr_moisture": "Moisture",
+      "hdr_temp": "Temperature",
+      "hdr_light": "Light",
+      "hdr_conduct": "Conductivity",
+      "hdr_battery": "Battery",
+      "icon_colors": "Icon colors",
+      "color_moisture": "Moisture icon color",
+      "color_temp": "Temperature icon color",
+      "color_light": "Light icon color",
+      "color_conduct": "Conductivity icon color",
+      "color_battery": "Battery icon color",
+      "show_details": "Show details",
+      "hide_details": "Hide details",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "collapse_all": "Collapse all",
+      "expand_all": "Expand all"
+    },
+    "integration": {
+      "title": "Plant Manager",
+      "config": {
+        "flow_title": "{name}",
+        "step": {
+          "plant": {
+            "title": "Plant sensor found: {name}",
+            "description": "This sensor does not belong to a plant yet. Create the plant for it here.",
+            "data": {
+              "entry": "Entry",
+              "name": "Name",
+              "species": "Species (Latin name)",
+              "image_upload": "Upload picture",
+              "image_path": "Existing picture",
+              "location_note": "Location",
+              "src_moisture": "Moisture source",
+              "src_conduct": "Conductivity source",
+              "src_temp": "Temperature source",
+              "src_light": "Light source",
+              "src_battery": "Battery source"
+            },
+            "data_description": {
+              "species": "Type to search. An unknown species is looked up at Open Plantbook if access is set up in the settings.",
+              "image_upload": "JPEG, PNG, WebP or GIF. The picture is scaled down and stored in Home Assistant without the place where it was taken. It replaces the current picture.",
+              "image_path": "Picture from the picture folder or your own path, for example /local/plant-pictures/monstera.png. Clear it to remove the picture."
+            }
+          },
+          "plantbook": {
+            "title": "Choose a species from Open Plantbook",
+            "description": "{count} matches for \"{search}\". The limits of the species you choose are saved to your file of custom species. Source: [Open Plantbook]({url})",
+            "data": {
+              "pid": "Species"
+            },
+            "data_description": {
+              "pid": "Type to search."
+            }
+          }
+        },
+        "error": {
+          "name_required": "Please enter a name.",
+          "species_required": "Please choose a species.",
+          "species_unknown": "This species is not known. Add it in the settings of the integration, or set up access to Open Plantbook there.",
+          "species_not_found": "Open Plantbook has no match for this.",
+          "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+          "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+          "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+          "plantbook_unreachable": "Open Plantbook cannot be reached right now.",
+          "picture_invalid": "This file is not a readable picture. Please choose a JPEG, PNG, WebP or GIF."
+        },
+        "abort": {
+          "already_configured": "This sensor is already in use or ignored.",
+          "already_in_progress": "This sensor is already being set up.",
+          "no_device": "The sensor no longer exists.",
+          "plant_added": "The plant \"{name}\" was added."
+        }
+      },
+      "config_subentries": {
+        "plant": {
+          "entry_type": "Plant",
+          "initiate_flow": {
+            "user": "Add plant",
+            "reconfigure": "Edit plant"
+          },
+          "step": {
+            "user": {
+              "title": "Add plant",
+              "description": "With a sensor device, name, location and sources are suggested. Without one, you enter everything by hand.",
+              "data": {
+                "source_device": "Sensor device"
+              }
+            },
+            "plant": {
+              "title": "Plant",
+              "data": {
+                "name": "Name",
+                "species": "Species (Latin name)",
+                "image_upload": "Upload picture",
+                "image_path": "Existing picture",
+                "location_note": "Location",
+                "src_moisture": "Moisture source",
+                "src_conduct": "Conductivity source",
+                "src_temp": "Temperature source",
+                "src_light": "Light source",
+                "src_battery": "Battery source"
+              },
+              "data_description": {
+                "species": "Type to search. An unknown species is looked up at Open Plantbook if access is set up in the settings.",
+                "image_upload": "JPEG, PNG, WebP or GIF. The picture is scaled down and stored in Home Assistant without the place where it was taken. It replaces the current picture.",
+                "image_path": "Picture from the picture folder or your own path, for example /local/plant-pictures/monstera.png. Clear it to remove the picture."
+              }
+            },
+            "plantbook": {
+              "title": "Choose a species from Open Plantbook",
+              "description": "{count} matches for \"{search}\". The limits of the species you choose are saved to your file of custom species. Source: [Open Plantbook]({url})",
+              "data": {
+                "pid": "Species"
+              },
+              "data_description": {
+                "pid": "Type to search."
+              }
+            }
+          },
+          "error": {
+            "name_required": "Please enter a name.",
+            "species_required": "Please choose a species.",
+            "species_unknown": "This species is not known. Add it in the settings of the integration, or set up access to Open Plantbook there.",
+            "species_not_found": "Open Plantbook has no match for this.",
+            "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+            "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+            "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+            "plantbook_unreachable": "Open Plantbook cannot be reached right now.",
+            "picture_invalid": "This file is not a readable picture. Please choose a JPEG, PNG, WebP or GIF."
+          },
+          "abort": {
+            "reconfigure_successful": "The plant was saved."
+          }
+        }
+      },
+      "options": {
+        "step": {
+          "init": {
+            "title": "Plant Manager",
+            "menu_options": {
+              "settings": "Settings",
+              "add_species": "Add or change a species"
+            }
+          },
+          "settings": {
+            "title": "Settings",
+            "description": "With free access to [Open Plantbook]({url}) you can search for species there and use their limits. Both fields are optional.",
+            "data": {
+              "custom_db_path": "File of custom species",
+              "image_base_dir": "Picture folder",
+              "plantbook_client_id": "Open Plantbook: client ID",
+              "plantbook_client_secret": "Open Plantbook: client secret"
+            }
+          },
+          "add_species": {
+            "title": "Add or change species",
+            "description": "Limits per metric. Empty fields are not checked.",
+            "data": {
+              "species": "Name of the species (Latin)",
+              "moisture_low1": "Moisture (%): low below",
+              "moisture_low2": "Moisture (%): critically low below",
+              "moisture_high1": "Moisture (%): high above",
+              "moisture_high2": "Moisture (%): critically high above",
+              "conduct_low1": "Conductivity (µS/cm): low below",
+              "conduct_low2": "Conductivity (µS/cm): critically low below",
+              "conduct_high1": "Conductivity (µS/cm): high above",
+              "conduct_high2": "Conductivity (µS/cm): critically high above",
+              "temp_low1": "Temperature (°C): low below",
+              "temp_low2": "Temperature (°C): critically low below",
+              "temp_high1": "Temperature (°C): high above",
+              "temp_high2": "Temperature (°C): critically high above",
+              "light_low1": "Light (lx): low below",
+              "light_low2": "Light (lx): critically low below",
+              "light_high1": "Light (lx): high above",
+              "light_high2": "Light (lx): critically high above"
+            }
+          }
+        },
+        "error": {
+          "species_required": "Please enter a species name.",
+          "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+          "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+          "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+          "plantbook_unreachable": "Open Plantbook cannot be reached right now."
+        }
+      },
+      "issues": {
+        "custom_profiles_invalid": {
+          "title": "Errors in the file of custom plant species",
+          "description": "Invalid entries in `{path}` were skipped: {problems}. All other species keep working. Correct the file and reload the integration."
+        }
+      },
+      "entity": {
+        "sensor": {
+          "battery": {
+            "name": "Battery"
+          },
+          "moisture": {
+            "name": "Moisture"
+          },
+          "conduct": {
+            "name": "Conductivity"
+          },
+          "temp": {
+            "name": "Temperature"
+          },
+          "light": {
+            "name": "Light"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "domain": "plant_manager",
+  "name": "Plant Manager",
+  "categories": [
+    "garden_plants"
+  ],
+  "codeowners": [
+    "@Kallimeister"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "file_upload",
+    "frontend",
+    "http",
+    "image_upload"
+  ],
+  "documentation": "https://github.com/Kallimeister/plant-card",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Kallimeister/plant-card/issues",
+  "version": "2.0.0"
+}

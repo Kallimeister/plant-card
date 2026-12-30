@@ -1,326 +1,221 @@
-# Plant Card
+# Plant Manager for Home Assistant
 
-A custom Lovelace card for Home Assistant to monitor and manage multiple plants in one dashboard card. Easily link devices, auto-fill sensor entities, set thresholds for each metric, and optionally display plant images with a lightbox preview.
+🇩🇪 [Deutsche Anleitung](README.de.md)
 
----
+Turn your plant sensors into plants: Plant Manager combines the readings of a sensor (for example Xiaomi Flower Care / MiFlora) into one device per plant, compares them with limits for the species and shows everything on one dashboard card.
 
-## Features
+> [!IMPORTANT]
+> **Everything in this repository was generated with AI**: code, documentation, translations, species limits and the plant pictures. It comes without warranty. Please check the limits against a source you trust before you rely on them.
 
-- Manage multiple plants in a single card
-- Device selection with automatic entity mapping
-- Adjustable thresholds for:
-  - Moisture
-  - Temperature
-  - Illuminance
-  - Conductivity
-  - Battery
-- Optional plant images with click-to-enlarge lightbox
-- Per-plant toggle for image visibility
-- Automatic default image path generation based on device, location, and area
-- Click on values to open entity **more-info**
-- Configurable icon colors
-- Compact, responsive design for desktop and mobile
-- Fully localizable (English and German included)
+![Card with four demo plants](docs/images/card-en.png)
 
-<p align="center">
-  <img src="www/Screenshot Card.png" width="900" alt="Plant Card – Dashboard" />
-  <img src="www/Screenshot Editor eingeklappt de.png" width="900" alt="Plant Card – Editor (collapsed)" />
-  <img src="www/Screenshot Editor ausgeklappt de.png" width="900" alt="Plant Card – Editor (expanded)" />
-</p>
+## What you get
 
----
+- **Integration `plant_manager`**: one device per plant with moisture, temperature, light, conductivity and battery. Limits come from the species.
+- **Dashboard card `custom:pm-plant-card`**: ships with the integration and loads automatically. Visual editor included.
+- **Blueprint**: daily notification about plants that need water or fertilizer.
+- **Sensor suggestions**: plant sensors that are already in Home Assistant appear under "Discovered" until they belong to a plant.
+- **Pictures** are uploaded right in the dialog.
+- **22 species** are built in. Get more from [Open Plantbook](https://open.plantbook.io) or add your own.
+- German and English, further languages can be added in [one file](languages.json).
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-## Installation via HACS (Custom repository)
+### With the Marketplace (Home Assistant 2026.11 or later) or HACS
 
-1. In Home Assistant: **HACS → Frontend → Three-dot menu → Custom repositories**  
-2. Repository URL: `https://github.com/Kallimeister/plant-card`  
-   Category: **Dashboard**  
-3. Then go to **HACS → Frontend**, search for **Plant Card**, and **Download** it.  
-4. (If resources are not added automatically):  
-   **Settings → Dashboards → Resources**  
-   **Add resource**:  
-   URL: `/hacsfiles/plant-card/plant-card.js`  
-   Type: **JavaScript Module** (Module)  
-5. Add it to a dashboard:  
-   Type: `custom:plant-card`
+1. Open the repository and install it. The Marketplace needs a connected GitHub account for repositories that are not in its catalog.
 
----
+   [![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Kallimeister&repository=plant-card&category=integration)
 
-## Manual Installation
+2. Restart Home Assistant if it asks for it, then add the integration.
 
-1. Download the latest `plant-card.js` from the Releases.  
-2. Place the file into your `www` folder:  
-   ```text
-   config/www/plant-card.js
-   ```
-3. Add the resource in Home Assistant:  
-   - **Settings → Dashboards → Resources → Add resource**  
-   - URL: `/local/plant-card.js`  
-   - Type: **JavaScript Module**  
-4. Refresh your browser cache (hard reload) and, if needed, clear the Companion App cache.
+   [![Add the Plant Manager integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plant_manager)
 
----
+3. Reload your browser once, so the card is available.
 
-## Usage
+If the button does not work: **Settings → Marketplace → Add from link**, enter `https://github.com/Kallimeister/plant-card` and choose the type **Integration**.
 
-Add a card of type `custom:plant-card` and configure via the built-in editor, or use YAML.
+### Manually
 
-### Example YAML
-~~~yaml
-type: custom:plant-card
-title: My Plants
+1. Download `plant_manager.zip` from the [latest release](https://github.com/Kallimeister/plant-card/releases/latest) and unpack it to `/config/custom_components/plant_manager/`.
+2. Restart Home Assistant.
+3. Add **Plant Manager** under **Settings → Devices & services → Add integration**.
+
+The integration needs Home Assistant 2026.12 or later. It was tested with 2026.12.4.
+<!-- ha-marketplace:exclude-end -->
+
+## Set up plants
+
+### 1. Add a plant
+
+Open **Settings → Devices & services → Plant Manager**. There are two ways:
+
+- **Accept a suggestion:** sensor devices that measure moisture and conductivity and do not belong to a plant yet are listed under **Discovered**. **Add** turns one into a plant. If you do not want that, hide the suggestion for good with **Ignore** under **Devices & services**.
+- **Add plant:** pick a sensor device to get suggestions for name, location and sources, or leave it empty and enter everything manually.
+
+![Overview with one suggestion and four plants](docs/images/plants-en.png)
+
+Each plant is its own entry. The gear icon edits it, the three-dot menu deletes it. If a source sensor is renamed in Home Assistant, the plant follows automatically.
+
+### 2. Choose the species
+
+Species are listed by their Latin name. Type to filter the list.
+
+![Search in the species list](docs/images/search-en.png)
+
+If a species is missing, you have two options:
+
+- **Open Plantbook:** register for free at [open.plantbook.io](https://open.plantbook.io), then enter client ID and client secret in Plant Manager with the gear icon of the entry under **Settings**. In the plant dialog, type the Latin name or a part of it, choose **Add custom item** and then pick one of the matches. The limits are saved in your own species file together with their source.
+- **Add your own:** with the gear icon of the entry under **Add or change a species**.
+
+### 3. Upload a picture (optional)
+
+![Plant dialog with picture upload](docs/images/plant-en.png)
+
+The picture is scaled down to at most 1024 pixels and saved without metadata, so also without the place where it was taken. It is stored in the image storage of Home Assistant, which also holds the pictures of persons, and is part of your backup. If you replace or delete the plant or its picture, the integration removes the uploaded picture. It never touches other pictures.
+
+> [!NOTE]
+> Home Assistant serves uploaded pictures without a login. They are protected by a random address that cannot be guessed. Anyone who knows the address can open the picture.
+
+Files in `/config/www/plant-pictures/` can still be selected as **Existing picture**. The folder can be changed in the settings.
+
+### 4. Add the card
+
+Edit your dashboard, select **Add card** and look for **Plant Manager Card**. Choose a plant device, and the card fills in all sensors, name and location. The picture comes from the plant. A picture set in the card only applies as long as none is uploaded for the plant.
+
+![Card editor](docs/images/editor-en.png)
+
+<details>
+<summary>YAML example</summary>
+
+```yaml
+type: custom:pm-plant-card
+title: My plants
+show_title: true
 show_header: true
 show_images: true
+show_location: true
+show_species: true
+hide_empty: true
 icon_colors:
-  moisture: "#5a7dbf"
-  temperature: "#f28c38"
-  illuminance: "#ffd93b"
-  conductivity: "#5bbf5a"
-  battery: "#999999"
+  moisture: "#2196f3"
+  temp: "#f44336"
+  light: "#ffb300"
+  conduct: "#4caf50"
 plants:
   - name: Monstera
-    location: Living Room
-    device_id: abc123
-    image_path: /local/plant-pictures/Living Room/Monstera - Living Room.jpg
-    show_image: true
-    moisture_entity: sensor.monstera_moisture
-    temp_entity: sensor.monstera_temp
-    light_entity: sensor.monstera_light
-    conductivity_entity: sensor.monstera_conductivity
-    battery_entity: sensor.monstera_battery
-    min_moisture: 20
-    max_moisture: 60
-    min_temp: 15
-    max_temp: 30
-    min_light: 1000
-    max_light: 30000
-    min_conductivity: 350
-    max_conductivity: 2000
-    min_battery: 10
-~~~
+    location: Living room
+    image: /local/plant-pictures/monstera.png
+    moisture: sensor.monstera_moisture
+    temp: sensor.monstera_temp
+    light: sensor.monstera_light
+    conduct: sensor.monstera_conduct
+    battery: sensor.monstera_battery
+```
 
----
+Instead of the single sensors you can set `entity: sensor.monstera_moisture`. The card then finds the others by their ending.
+</details>
 
-## Image Paths
+## What the arrows mean
 
-- Put images in `config/www/plant-pictures/...` so they are available under `/local/plant-pictures/...`.
-- If `image_path` is empty, the editor will prefill a default:
-  ~~~
-  /local/plant-pictures/[Area]/[Device Name] - [Location]
-  ~~~
-  Once saved, the path is not auto-changed again.
+| Arrow | Meaning | Limit |
+| --- | --- | --- |
+| one down, orange | low | below `low1` |
+| two down, red | critically low | below `low2` |
+| one up, orange | high | above `high1` |
+| two up, red | critically high | above `high2` |
 
----
+Automations can use the attribute `chevron_level` of each sensor: `-2`, `-1`, `0`, `1` or `2`.
 
-## Localization
+## Species profiles
 
-The card follows your Home Assistant language automatically.
+```json
+{
+  "meta": { "battery_warn": 10 },
+  "profiles": {
+    "Rhaphidophora tetrasperma": {
+      "moisture": { "low2": 18, "low1": 25, "high1": 55, "high2": 65 },
+      "conduct": { "low2": 300, "low1": 350, "high1": 1600, "high2": 1800 },
+      "temp": { "low2": 13, "low1": 16, "high1": 29, "high2": 32 },
+      "light": { "low2": 300, "low1": 400, "high1": 10000, "high2": 12000 }
+    }
+  }
+}
+```
 
-- **English** (default)
-- **Deutsch** (German)
+Profiles with only `min` and `max` also work: up to 20 % outside counts as low or high, more as critical. For the battery there is one warning value for all plants, `battery_warn`. Your own file wins over the built-in profiles.
 
----
+Your own file is `/config/plant_manager/custom_profiles.json`, the path can be changed in the settings. [`examples/custom_profiles.json`](examples/custom_profiles.json) shows the format. A faulty profile is skipped and reported under **Settings → Repairs**, all others keep working. If the whole file is not readable, only the built-in species are available until it is corrected.
+
+## Notifications
+
+[![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FKallimeister%2Fplant-card%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fplant_manager%2Fpflanzenwarnung.yaml)
+
+The blueprint checks moisture and conductivity once a day (lower limits only). You assign areas to people, and a global recipient gets every room. The texts are German.
+
+- Plants are assigned by the **area of the plant device**, so give each plant an area.
+- For each person there has to be a notification action. `person.alex` uses `notify.notify_alex` by default, the pattern can be changed in the blueprint.
+- To check at any time, fire this event from a script. Without `modus: alle` you only get your own rooms.
+
+```yaml
+actions:
+  - event: pflanzenpruefung_manuell
+    event_data:
+      modus: alle
+```
+
+## Update from 1.0.0
+
+Version 1.0.0 was only a card. The old card `custom:plant-card` is still included, so existing dashboards keep working. New features only go into `custom:pm-plant-card`. If you installed the repository as type **Dashboard**, uninstall it and install it again as type **Integration**. Details are in the [changelog](CHANGELOG.md).
+
+If you copied an earlier version of the card to `/config/www/` by hand, remove its dashboard resource, so the old copy does not load first.
+
+## Update from 0.2.3
+
+Version 0.2.3, which was copied by hand, is converted on the first start: each plant becomes its own entry. Entity IDs, history, areas, labels and your own names are kept.
+
+1. Create a backup first.
+2. Replace the folder `/config/custom_components/plant_manager/` and restart Home Assistant.
+3. Remove the dashboard resource of the old card.
+
+The display names of the sensors change to the language of Home Assistant unless you set your own. Long-term statistics start with the update, Home Assistant does not add older values. Going back to 0.2.3 is possible, but plants and changes made with 2.0.0 are then missing.
+
+## Add a language
+
+1. Copy the block `en` in [`languages.json`](languages.json), name it after the language code (for example `fr`) and translate the texts. Missing texts appear in English.
+2. Run `npm install` and `npm run build`. This writes the card and the files Home Assistant expects under `translations/`.
+3. Open a pull request.
 
 ## Development
 
-1. Clone the repository:
-   ~~~bash
-   git clone https://github.com/Kallimeister/plant-card.git
-   cd plant-card
-   ~~~
-2. Edit `plant-card.js`.
-3. Bump the internal version string (for cache busting).
-4. Zip files for distribution if needed.
+| Path | Content |
+| --- | --- |
+| `custom_components/plant_manager/` | integration, including the built card in `www/` |
+| `src/` | source of the card |
+| `languages.json` | all texts of the integration, the card and the editor |
+| `blueprints/`, `examples/` | blueprint and species profiles |
 
----
+`npm run build` creates the generated files, `npm run check` verifies versions and generated files before a release. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Troubleshooting
+## Sources and licenses
 
-- **Card not found / configuration error**  
-  Check the **Resources** entry (URL `/local/plant-card.js`, type **JavaScript Module**). Verify file permissions and clear the browser/app cache.
+**This repository** is licensed under [MIT](LICENSE). Plant pictures and icon were drawn for this project with AI and not taken from the web.
 
-- **Images not showing in Companion App**  
-  Ensure images live under `config/www/plant-pictures/...` and access them via `/local/...`. Clear the Companion App cache (App Configuration → Troubleshooting → Reset Frontend cache).
+**Built-in species:** the limits are estimates made with AI, not measurements. For these species it is documented which pages were used as orientation:
 
-- **Editor input updates on each keystroke**  
-  This card debounces common inputs, but if you still see issues, use the YAML editor or finish text input and click outside the field to commit.
+| Species | Pages used |
+| --- | --- |
+| *Crassula ovata* | Harvest to Table, Gartenjournal, Plantura, Grüne Schule (University of Vienna), Soltech |
+| *Pilosocereus pachycladus* | British Cactus & Succulent Society, Royal Horticultural Society, Mountain Crest Gardens |
+| *Rhaphidophora tetrasperma* | leafyplace.com, epicgardening.com |
 
----
+For the other species the origin of the single values is not documented.
 
-## Contributing
+**Open Plantbook:** values from [Open Plantbook](https://open.plantbook.io) are not part of this repository. They are only requested with your own access and saved in your own file, together with their source. We did not find a license for the data on the site, so check the terms before you pass on values taken from there.
 
-PRs and issues are welcome! Please include:
-- A short description of the change
-- Repro steps for bugs
-- Screenshots (Dashboard + Editor) if UI changes are involved
+**Left out on purpose:** values from the database of the Xiaomi app Flower Care and copies of it, because there is no free license for them.
 
----
+## Support and license
 
-## License
-
-MIT © Kallimeister
----
-> This project has been co-authored with the assistance of OpenAI’s ChatGPT for drafting code and documentation. All code has been reviewed and adapted by the repository owner.
-
-
----
-
-# Plant Card (Deutsch)
-
-Eine benutzerdefinierte Lovelace-Karte für Home Assistant, um mehrere Pflanzen in einer einzigen Karte zu überwachen und zu verwalten. Geräte verknüpfen, Sensoren automatisch zuordnen, Grenzwerte je Messwert festlegen und optional Pflanzenbilder mit Lightbox-Vorschau anzeigen.
-
----
-
-## Funktionen
-
-- Mehrere Pflanzen in einer Karte verwalten
-- Geräteauswahl mit automatischer Entitätenzuordnung
-- Einstellbare Grenzwerte für:
-  - Feuchtigkeit
-  - Temperatur
-  - Helligkeit (Illuminance)
-  - Leitfähigkeit
-  - Batterie
-- Optionale Pflanzenbilder mit Klick-Zoom (Lightbox)
-- Pro Pflanze Bildanzeige ein-/ausschaltbar
-- Automatische Standard-Bildpfade basierend auf Bereich, Gerät und Standort
-- Klick auf Werte öffnet die **Detailansicht (more-info)** der Entität
-- Konfigurierbare Symbolfarben
-- Kompaktes, responsives Design für Desktop & Mobil
-- Voll lokalisiert (Englisch und Deutsch enthalten)
-
----
-
-## Installation
-
-## Installation via HACS (Custom repository)
-
-1. In Home Assistant: **HACS → Frontend → Drei-Punkte-Menü → Benutzerdefinierte Pepositories**  
-2. Repository URL: `https://github.com/Kallimeister/plant-card`  
-   Category: **Dashboard**  
-3. Danach in **HACS → Frontend** nach **Plant Card** suchen und **Herunterladen**.
-4. (Falls Ressourcen nicht automatisch hinzugefügt werden):  
-   **Einstellungen → Dashboards → Ressourcen**  
-   **Ressource hinzufügen**:  
-   URL: `/hacsfiles/plant-card/plant-card.js`  
-   Typ: **Java-Script-Modul** (Module)
-5. In ein Dashboard einfügen:  
-   Typ: `custom:plant-card`
-
-
-### Manuelle Installation
-1. Lade die aktuelle `plant-card.js` aus den Releases.
-2. Lege die Datei in deinen `www`-Ordner:
-   ~~~
-   config/www/plant-card.js
-   ~~~
-3. Ressource in Home Assistant hinzufügen:
-   - Einstellungen → Dashboards → Ressourcen → **Ressource hinzufügen**
-   - URL: `/local/plant-card.js`
-   - Typ: **JavaScript Module**
-4. Browser-Cache aktualisieren (Hard-Reload) und ggf. App-Cache der Companion App leeren.
-
----
-
-## Verwendung
-
-Füge eine Karte vom Typ `custom:plant-card` hinzu und konfiguriere sie im Editor oder per YAML.
-
-### YAML-Beispiel
-~~~yaml
-type: custom:plant-card
-title: Meine Pflanzen
-show_header: true
-show_images: true
-icon_colors:
-  moisture: "#5a7dbf"
-  temperature: "#f28c38"
-  illuminance: "#ffd93b"
-  conductivity: "#5bbf5a"
-  battery: "#999999"
-plants:
-  - name: Monstera
-    location: Wohnzimmer
-    device_id: abc123
-    image_path: /local/plant-pictures/Wohnzimmer/Monstera - Wohnzimmer.jpg
-    show_image: true
-    moisture_entity: sensor.monstera_moisture
-    temp_entity: sensor.monstera_temp
-    light_entity: sensor.monstera_light
-    conductivity_entity: sensor.monstera_conductivity
-    battery_entity: sensor.monstera_battery
-    min_moisture: 20
-    max_moisture: 60
-    min_temp: 15
-    max_temp: 30
-    min_light: 1000
-    max_light: 30000
-    min_conductivity: 350
-    max_conductivity: 2000
-    min_battery: 10
-~~~
-
----
-
-## Bildpfade
-
-- Lege Bilder unter `config/www/plant-pictures/...` ab, dann sind sie unter `/local/plant-pictures/...` erreichbar.
-- Ist `image_path` leer, füllt der Editor automatisch vor:
-  ~~~
-  /local/plant-pictures/[Bereich]/[Gerätename] - [Standort]
-  ~~~
-  Nach dem Speichern wird dieser Pfad nicht mehr automatisch verändert.
-
----
-
-## Lokalisierung
-
-Die Karte nutzt automatisch die in Home Assistant eingestellte Sprache.
-
-- **Englisch** (Standard)
-- **Deutsch**
-
----
-
-## Entwicklung
-
-1. Repository klonen:
-   ~~~bash
-   git clone https://github.com/Kallimeister/plant-card.git
-   cd plant-card
-   ~~~
-2. `plant-card.js` anpassen.
-3. Versionsstring im Code erhöhen (Cache-Busting).
-4. Bei Bedarf Dateien zippen und veröffentlichen.
-
----
-
-## Fehlerbehebung
-
-- **Karte/Configuration error wird angezeigt**  
-  Ressourcen-Eintrag prüfen (URL `/local/plant-card.js`, Typ **JavaScript Module**). Dateirechte checken und Cache leeren.
-
-- **Bilder erscheinen nicht in der Companion App**  
-  Bilder müssen unter `config/www/plant-pictures/...` liegen (Zugriff über `/local/...`). App-Cache leeren (App-Konfiguration → Troubleshooting → Reset Frontend cache).
-
-- **Editor übernimmt Texteingaben nur Zeichenweise**  
-  Der Editor committed Eingaben beim Verlassen des Feldes. Alternativ YAML-Editor nutzen oder nach der Eingabe kurz außerhalb klicken.
-
----
-
-## Beitrag & Support
-
-Pull Requests und Issues sind willkommen. Bitte mit:
-- Kurzer Änderungsbeschreibung
-- Repro-Schritten bei Bugs
-- Screenshots (Dashboard + Editor), falls UI betroffen
-
----
-
-## Lizenz
-
-MIT © Kallimeister
----
-> Dieses Projekt wurde bei Code und Dokumentation mit Unterstützung von OpenAI ChatGPT erstellt. Der Code wurde vom Repository-Inhaber geprüft und angepasst.
+Please report problems as an [issue](https://github.com/Kallimeister/plant-card/issues). License: [MIT](LICENSE).

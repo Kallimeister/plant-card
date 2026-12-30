@@ -1,0 +1,739 @@
+{
+ "meta": {
+  "battery_warn": 10
+ },
+ "profiles": {
+  "Alocasia x amazonica 'Polly'": {
+   "moisture": {
+    "low1": 35.0,
+    "low2": 25.0,
+    "high1": 55.0,
+    "high2": 65.0,
+    "min": 35.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 800.0,
+    "low2": 500.0,
+    "high1": 1600.0,
+    "high2": 2500.0,
+    "min": 800.0,
+    "max": 1600.0
+   },
+   "temp": {
+    "low1": 20.0,
+    "low2": 18.0,
+    "high1": 27.0,
+    "high2": 30.0,
+    "min": 20.0,
+    "max": 27.0
+   },
+   "light": {
+    "low1": 4000.0,
+    "low2": 2000.0,
+    "high1": 12000.0,
+    "high2": 20000.0,
+    "min": 4000.0,
+    "max": 12000.0
+   }
+  },
+  "Asparagus setaceus": {
+   "moisture": {
+    "low1": 35.0,
+    "low2": 25.0,
+    "high1": 55.0,
+    "high2": 60.0,
+    "min": 35.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 800.0,
+    "low2": 300.0,
+    "high1": 1500.0,
+    "high2": 1800.0,
+    "min": 800.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 12.0,
+    "high1": 24.0,
+    "high2": 28.0,
+    "min": 18.0,
+    "max": 24.0
+   },
+   "light": {
+    "low1": 5000.0,
+    "low2": 1500.0,
+    "high1": 15000.0,
+    "high2": 20000.0,
+    "min": 5000.0,
+    "max": 15000.0
+   }
+  },
+  "Codiaeum variegatum 'Gold Dust'": {
+   "moisture": {
+    "low1": 30.0,
+    "low2": 20.0,
+    "high1": 45.0,
+    "high2": 55.0,
+    "min": 30.0,
+    "max": 45.0
+   },
+   "conduct": {
+    "low1": 800.0,
+    "low2": 500.0,
+    "high1": 1800.0,
+    "high2": 2500.0,
+    "min": 800.0,
+    "max": 1800.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 16.0,
+    "high1": 29.0,
+    "high2": 32.0,
+    "min": 18.0,
+    "max": 29.0
+   },
+   "light": {
+    "low1": 10000.0,
+    "low2": 5000.0,
+    "high1": 30000.0,
+    "high2": 60000.0,
+    "min": 10000.0,
+    "max": 30000.0
+   }
+  },
+  "Coleus scutellarioides": {
+   "moisture": {
+    "low1": 40.0,
+    "low2": 25.0,
+    "high1": 65.0,
+    "high2": 80.0,
+    "min": 40.0,
+    "max": 65.0
+   },
+   "conduct": {
+    "low1": 1000.0,
+    "low2": 500.0,
+    "high1": 1650.0,
+    "high2": 2200.0,
+    "min": 1000.0,
+    "max": 1650.0
+   },
+   "temp": {
+    "low1": 20.0,
+    "low2": 15.0,
+    "high1": 24.0,
+    "high2": 30.0,
+    "min": 20.0,
+    "max": 24.0
+   },
+   "light": {
+    "low1": 7500.0,
+    "low2": 2000.0,
+    "high1": 20000.0,
+    "high2": 35000.0,
+    "min": 7500.0,
+    "max": 20000.0
+   }
+  },
+  "Crassula ovata": {
+   "moisture": {
+    "low1": 10.0,
+    "low2": 5.0,
+    "high1": 40.0,
+    "high2": 50.0,
+    "min": 10.0,
+    "max": 40.0
+   },
+   "conduct": {
+    "low1": 100.0,
+    "low2": 50.0,
+    "high1": 1000.0,
+    "high2": 1500.0,
+    "min": 100.0,
+    "max": 1000.0
+   },
+   "temp": {
+    "low1": 10.0,
+    "low2": 5.0,
+    "high1": 26.0,
+    "high2": 32.0,
+    "min": 10.0,
+    "max": 26.0
+   },
+   "light": {
+    "low1": 5000.0,
+    "low2": 2000.0,
+    "high1": 60000.0,
+    "high2": 80000.0,
+    "min": 5000.0,
+    "max": 60000.0
+   }
+  },
+  "Ctenanthe burle-marxii": {
+   "moisture": {
+    "low1": 35.0,
+    "low2": 25.0,
+    "high1": 55.0,
+    "high2": 65.0,
+    "min": 35.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 300.0,
+    "low2": 200.0,
+    "high1": 800.0,
+    "high2": 1200.0,
+    "min": 300.0,
+    "max": 800.0
+   },
+   "temp": {
+    "low1": 20.0,
+    "low2": 18.0,
+    "high1": 26.0,
+    "high2": 30.0,
+    "min": 20.0,
+    "max": 26.0
+   },
+   "light": {
+    "low1": 1500.0,
+    "low2": 500.0,
+    "high1": 6000.0,
+    "high2": 12000.0,
+    "min": 1500.0,
+    "max": 6000.0
+   }
+  },
+  "Dracaena marginata": {
+   "moisture": {
+    "low1": 20.0,
+    "low2": 15.0,
+    "high1": 45.0,
+    "high2": 50.0,
+    "min": 20.0,
+    "max": 45.0
+   },
+   "conduct": {
+    "low1": 300.0,
+    "low2": 250.0,
+    "high1": 1500.0,
+    "high2": 1800.0,
+    "min": 300.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 15.0,
+    "low2": 10.0,
+    "high1": 30.0,
+    "high2": 35.0,
+    "min": 15.0,
+    "max": 30.0
+   },
+   "light": {
+    "low1": 1000.0,
+    "low2": 800.0,
+    "high1": 15000.0,
+    "high2": 20000.0,
+    "min": 1000.0,
+    "max": 15000.0
+   }
+  },
+  "Epipremnum aureum": {
+   "moisture": {
+    "min": 25,
+    "max": 60
+   },
+   "conduct": {
+    "min": 200,
+    "max": 1200
+   },
+   "temp": {
+    "min": 15,
+    "max": 28
+   },
+   "light": {
+    "min": 50,
+    "max": 2000
+   }
+  },
+  "Ficus microcarpa 'Ginseng'": {
+   "moisture": {
+    "low1": 30.0,
+    "low2": 25.0,
+    "high1": 50.0,
+    "high2": 60.0,
+    "min": 30.0,
+    "max": 50.0
+   },
+   "conduct": {
+    "low1": 350.0,
+    "low2": 300.0,
+    "high1": 1500.0,
+    "high2": 1800.0,
+    "min": 350.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 15.0,
+    "high1": 27.0,
+    "high2": 32.0,
+    "min": 18.0,
+    "max": 27.0
+   },
+   "light": {
+    "low1": 2500.0,
+    "low2": 1500.0,
+    "high1": 15000.0,
+    "high2": 20000.0,
+    "min": 2500.0,
+    "max": 15000.0
+   }
+  },
+  "Goeppertia ornata": {
+   "moisture": {
+    "low1": 35.0,
+    "low2": 30.0,
+    "high1": 60.0,
+    "high2": 65.0,
+    "min": 35.0,
+    "max": 60.0
+   },
+   "conduct": {
+    "low1": 350.0,
+    "low2": 300.0,
+    "high1": 1800.0,
+    "high2": 2000.0,
+    "min": 350.0,
+    "max": 1800.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 15.0,
+    "high1": 27.0,
+    "high2": 30.0,
+    "min": 18.0,
+    "max": 27.0
+   },
+   "light": {
+    "low1": 1000.0,
+    "low2": 500.0,
+    "high1": 6000.0,
+    "high2": 10000.0,
+    "min": 1000.0,
+    "max": 6000.0
+   }
+  },
+  "Hedera helix": {
+   "moisture": {
+    "low1": 30.0,
+    "low2": 20.0,
+    "high1": 45.0,
+    "high2": 55.0,
+    "min": 30.0,
+    "max": 45.0
+   },
+   "conduct": {
+    "low1": 600.0,
+    "low2": 200.0,
+    "high1": 1200.0,
+    "high2": 1500.0,
+    "min": 600.0,
+    "max": 1200.0
+   },
+   "temp": {
+    "low1": 10.0,
+    "low2": 5.0,
+    "high1": 18.0,
+    "high2": 24.0,
+    "min": 10.0,
+    "max": 18.0
+   },
+   "light": {
+    "low1": 2000.0,
+    "low2": 800.0,
+    "high1": 8000.0,
+    "high2": 15000.0,
+    "min": 2000.0,
+    "max": 8000.0
+   }
+  },
+  "Lavandula angustifolia": {
+   "moisture": {
+    "low1": 20.0,
+    "low2": 10.0,
+    "high1": 40.0,
+    "high2": 50.0,
+    "min": 20.0,
+    "max": 40.0
+   },
+   "conduct": {
+    "low1": 200.0,
+    "low2": 100.0,
+    "high1": 1500.0,
+    "high2": 2000.0,
+    "min": 200.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 10.0,
+    "low2": -5.0,
+    "high1": 28.0,
+    "high2": 35.0,
+    "min": 10.0,
+    "max": 28.0
+   },
+   "light": {
+    "low1": 10000.0,
+    "low2": 3000.0,
+    "high1": 60000.0,
+    "high2": 100000.0,
+    "min": 10000.0,
+    "max": 60000.0
+   }
+  },
+  "Ocimum basilicum": {
+   "moisture": {
+    "low1": 35.0,
+    "low2": 15.0,
+    "high1": 55.0,
+    "high2": 65.0,
+    "min": 35.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 500.0,
+    "low2": 350.0,
+    "high1": 1500.0,
+    "high2": 2000.0,
+    "min": 500.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 8.0,
+    "high1": 26.0,
+    "high2": 30.0,
+    "min": 18.0,
+    "max": 26.0
+   },
+   "light": {
+    "low1": 3500.0,
+    "low2": 1500.0,
+    "high1": 20000.0,
+    "high2": 30000.0,
+    "min": 3500.0,
+    "max": 20000.0
+   }
+  },
+  "Peperomia caperata 'Rosso'": {
+   "moisture": {
+    "low1": 40.0,
+    "low2": 35.0,
+    "high1": 50.0,
+    "high2": 55.0,
+    "min": 40.0,
+    "max": 50.0
+   },
+   "conduct": {
+    "low1": 600.0,
+    "low2": 500.0,
+    "high1": 750.0,
+    "high2": 800.0,
+    "min": 600.0,
+    "max": 750.0
+   },
+   "temp": {
+    "low1": 20.0,
+    "low2": 18.0,
+    "high1": 22.0,
+    "high2": 25.0,
+    "min": 20.0,
+    "max": 22.0
+   },
+   "light": {
+    "low1": 600.0,
+    "low2": 500.0,
+    "high1": 24000.0,
+    "high2": 25000.0,
+    "min": 600.0,
+    "max": 24000.0
+   }
+  },
+  "Physalis peruviana": {
+   "moisture": {
+    "low1": 40.0,
+    "low2": 30.0,
+    "high1": 60.0,
+    "high2": 70.0,
+    "min": 40.0,
+    "max": 60.0
+   },
+   "conduct": {
+    "low1": 350.0,
+    "low2": 200.0,
+    "high1": 2000.0,
+    "high2": 2500.0,
+    "min": 350.0,
+    "max": 2000.0
+   },
+   "temp": {
+    "low1": 15.0,
+    "low2": 10.0,
+    "high1": 28.0,
+    "high2": 35.0,
+    "min": 15.0,
+    "max": 28.0
+   },
+   "light": {
+    "low1": 2000.0,
+    "low2": 1000.0,
+    "high1": 30000.0,
+    "high2": 50000.0,
+    "min": 2000.0,
+    "max": 30000.0
+   }
+  },
+  "Pilosocereus pachycladus": {
+   "moisture": {
+    "low1": 5.0,
+    "low2": 3.0,
+    "high1": 30.0,
+    "high2": 40.0,
+    "min": 5.0,
+    "max": 30.0
+   },
+   "conduct": {
+    "low1": 100.0,
+    "low2": 50.0,
+    "high1": 1000.0,
+    "high2": 1500.0,
+    "min": 100.0,
+    "max": 1000.0
+   },
+   "temp": {
+    "low1": 12.0,
+    "low2": 10.0,
+    "high1": 35.0,
+    "high2": 40.0,
+    "min": 12.0,
+    "max": 35.0
+   },
+   "light": {
+    "low1": 8000.0,
+    "low2": 3000.0,
+    "high1": 60000.0,
+    "high2": 80000.0,
+    "min": 8000.0,
+    "max": 60000.0
+   }
+  },
+  "Rhaphidophora tetrasperma": {
+   "moisture": {
+    "low1": 25.0,
+    "low2": 18.0,
+    "high1": 55.0,
+    "high2": 65.0,
+    "min": 25.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 350.0,
+    "low2": 300.0,
+    "high1": 1600.0,
+    "high2": 1800.0,
+    "min": 350.0,
+    "max": 1600.0
+   },
+   "temp": {
+    "low1": 16.0,
+    "low2": 13.0,
+    "high1": 29.0,
+    "high2": 32.0,
+    "min": 16.0,
+    "max": 29.0
+   },
+   "light": {
+    "low1": 400.0,
+    "low2": 300.0,
+    "high1": 10000.0,
+    "high2": 12000.0,
+    "min": 400.0,
+    "max": 10000.0
+   }
+  },
+  "Sansevieria trifasciata": {
+   "moisture": {
+    "low1": 10.0,
+    "low2": 5.0,
+    "high1": 40.0,
+    "high2": 50.0,
+    "min": 10.0,
+    "max": 40.0
+   },
+   "conduct": {
+    "low1": 150.0,
+    "low2": 100.0,
+    "high1": 1200.0,
+    "high2": 1500.0,
+    "min": 150.0,
+    "max": 1200.0
+   },
+   "temp": {
+    "low1": 13.0,
+    "low2": 8.0,
+    "high1": 30.0,
+    "high2": 35.0,
+    "min": 13.0,
+    "max": 30.0
+   },
+   "light": {
+    "low1": 1000.0,
+    "low2": 300.0,
+    "high1": 25000.0,
+    "high2": 40000.0,
+    "min": 1000.0,
+    "max": 25000.0
+   }
+  },
+  "Sansevieria trifasciata 'Laurentii'": {
+   "moisture": {
+    "low1": 10.0,
+    "low2": 5.0,
+    "high1": 40.0,
+    "high2": 50.0,
+    "min": 10.0,
+    "max": 40.0
+   },
+   "conduct": {
+    "low1": 150.0,
+    "low2": 100.0,
+    "high1": 1200.0,
+    "high2": 1500.0,
+    "min": 150.0,
+    "max": 1200.0
+   },
+   "temp": {
+    "low1": 13.0,
+    "low2": 8.0,
+    "high1": 30.0,
+    "high2": 35.0,
+    "min": 13.0,
+    "max": 30.0
+   },
+   "light": {
+    "low1": 1000.0,
+    "low2": 300.0,
+    "high1": 25000.0,
+    "high2": 40000.0,
+    "min": 1000.0,
+    "max": 25000.0
+   }
+  },
+  "Solanum lycopersicum": {
+   "moisture": {
+    "low1": 40.0,
+    "low2": 30.0,
+    "high1": 65.0,
+    "high2": 75.0,
+    "min": 40.0,
+    "max": 65.0
+   },
+   "conduct": {
+    "low1": 350.0,
+    "low2": 200.0,
+    "high1": 2500.0,
+    "high2": 3000.0,
+    "min": 350.0,
+    "max": 2500.0
+   },
+   "temp": {
+    "low1": 15.0,
+    "low2": 10.0,
+    "high1": 30.0,
+    "high2": 35.0,
+    "min": 15.0,
+    "max": 30.0
+   },
+   "light": {
+    "low1": 3000.0,
+    "low2": 1500.0,
+    "high1": 70000.0,
+    "high2": 100000.0,
+    "min": 3000.0,
+    "max": 70000.0
+   }
+  },
+  "Spathiphyllum 'Diamond'": {
+   "moisture": {
+    "low1": 30.0,
+    "low2": 20.0,
+    "high1": 55.0,
+    "high2": 60.0,
+    "min": 30.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 600.0,
+    "low2": 300.0,
+    "high1": 1500.0,
+    "high2": 2000.0,
+    "min": 600.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 16.0,
+    "high1": 27.0,
+    "high2": 30.0,
+    "min": 18.0,
+    "max": 27.0
+   },
+   "light": {
+    "low1": 3000.0,
+    "low2": 1500.0,
+    "high1": 8000.0,
+    "high2": 12000.0,
+    "min": 3000.0,
+    "max": 8000.0
+   }
+  },
+  "Spathiphyllum variegatum": {
+   "moisture": {
+    "low1": 30.0,
+    "low2": 20.0,
+    "high1": 55.0,
+    "high2": 60.0,
+    "min": 30.0,
+    "max": 55.0
+   },
+   "conduct": {
+    "low1": 600.0,
+    "low2": 300.0,
+    "high1": 1500.0,
+    "high2": 2000.0,
+    "min": 600.0,
+    "max": 1500.0
+   },
+   "temp": {
+    "low1": 18.0,
+    "low2": 16.0,
+    "high1": 27.0,
+    "high2": 30.0,
+    "min": 18.0,
+    "max": 27.0
+   },
+   "light": {
+    "low1": 3000.0,
+    "low2": 1500.0,
+    "high1": 8000.0,
+    "high2": 12000.0,
+    "min": 3000.0,
+    "max": 8000.0
+   }
+  }
+ }
+}

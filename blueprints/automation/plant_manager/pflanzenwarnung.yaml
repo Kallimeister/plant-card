@@ -1,0 +1,390 @@
+blueprint:
+  name: "Pflanzenwarnungen (Plant Manager)"
+  description: >
+    Sendet täglich eine Benachrichtigung über Pflanzen mit zu niedriger
+    Feuchtigkeit oder Leitfähigkeit (nur untere Grenzen). Räume und Empfänger
+    werden frei zugeordnet, ein globaler Empfänger bekommt alle Räume. Neue
+    Pflanzen des Plant Managers werden automatisch berücksichtigt, sobald ihr
+    Gerät einem Bereich zugewiesen ist. Mit KI erstellt.
+
+
+    Daily notification about plants with low moisture or conductivity (Plant
+    Manager integration). Assign areas to recipients; the global recipient gets
+    every room. Created with AI.
+  domain: automation
+  author: Kallimeister
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    uhrzeit:
+      name: "Uhrzeit"
+      description: "Wann soll die tägliche Prüfung erfolgen?"
+      default: "19:00:00"
+      selector:
+        time: {}
+    wochentage:
+      name: "Wochentage"
+      description: "An welchen Tagen soll geprüft werden?"
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - {label: Montag, value: mon}
+            - {label: Dienstag, value: tue}
+            - {label: Mittwoch, value: wed}
+            - {label: Donnerstag, value: thu}
+            - {label: Freitag, value: fri}
+            - {label: Samstag, value: sat}
+            - {label: Sonntag, value: sun}
+    titel:
+      name: "Benachrichtigungstitel"
+      description: "{raum} und {datum} werden ersetzt."
+      default: "🌱 {raum} – {datum}"
+      selector:
+        text: {}
+    benachrichtigung:
+      name: "Benachrichtigungs-Aktion je Person"
+      description: >
+        {person} wird durch den Teil nach "person." ersetzt. Beispiel: Aus
+        person.alex wird notify.notify_alex. Diese Aktion muss es geben, zum
+        Beispiel als Notify-Gruppe.
+      default: "notify.notify_{person}"
+      selector:
+        text: {}
+    nur_kritisch:
+      name: "Nur kritische Pflanzen melden"
+      description: "Aktiviert: nur 🚨 (kritisch). Deaktiviert: auch ⚠️ (unter Optimum)."
+      default: false
+      selector:
+        boolean: {}
+    leitfaehigkeit_pruefen:
+      name: "Leitfähigkeit prüfen"
+      description: "Neben der Feuchtigkeit auch die Leitfähigkeit prüfen."
+      default: true
+      selector:
+        boolean: {}
+    alles_ok_nachricht:
+      name: '"Alles OK"-Nachricht senden'
+      description: "Auch dann eine Nachricht senden, wenn alle Pflanzen eines Raums OK sind."
+      default: false
+      selector:
+        boolean: {}
+    globaler_empfaenger:
+      name: "Globaler Empfänger"
+      description: "Bekommt Meldungen für alle Räume mit Pflanzen. Leer lassen, um ihn nicht zu nutzen."
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            domain: person
+
+    zuordnung_1:
+      name: "Zuordnung 1"
+      icon: mdi:sprout
+      collapsed: false
+      input:
+        bereiche_1:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_1:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_2:
+      name: "Zuordnung 2"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_2:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_2:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_3:
+      name: "Zuordnung 3"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_3:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_3:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_4:
+      name: "Zuordnung 4"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_4:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_4:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_5:
+      name: "Zuordnung 5"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_5:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_5:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_6:
+      name: "Zuordnung 6"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_6:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_6:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_7:
+      name: "Zuordnung 7"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_7:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_7:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+    zuordnung_8:
+      name: "Zuordnung 8"
+      icon: mdi:sprout
+      collapsed: true
+      input:
+        bereiche_8:
+          name: "Bereiche"
+          description: "Räume, deren Pflanzen gemeldet werden. Leer lassen = Zuordnung wird nicht genutzt."
+          default: []
+          selector:
+            area:
+              multiple: true
+        empfaenger_8:
+          name: "Empfänger"
+          description: "Personen, die Meldungen zu diesen Räumen bekommen."
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                domain: person
+
+triggers:
+  - trigger: time
+    at: !input uhrzeit
+    id: zeit
+  # Manuell, z. B. per Skript: event: pflanzenpruefung_manuell, event_data: {modus: alle}
+  - trigger: event
+    event_type: pflanzenpruefung_manuell
+    id: manuell
+
+conditions:
+  - condition: or
+    conditions:
+      - condition: trigger
+        id: manuell
+      - condition: time
+        weekday: !input wochentage
+
+actions:
+  - variables:
+      nur_kritisch: !input nur_kritisch
+      leitfaehigkeit: !input leitfaehigkeit_pruefen
+      alles_ok: !input alles_ok_nachricht
+      titel_vorlage: !input titel
+      aktion_vorlage: !input benachrichtigung
+      global: !input globaler_empfaenger
+      zuordnungen:
+        - bereiche: !input bereiche_1
+          personen: !input empfaenger_1
+        - bereiche: !input bereiche_2
+          personen: !input empfaenger_2
+        - bereiche: !input bereiche_3
+          personen: !input empfaenger_3
+        - bereiche: !input bereiche_4
+          personen: !input empfaenger_4
+        - bereiche: !input bereiche_5
+          personen: !input empfaenger_5
+        - bereiche: !input bereiche_6
+          personen: !input empfaenger_6
+        - bereiche: !input bereiche_7
+          personen: !input empfaenger_7
+        - bereiche: !input bereiche_8
+          personen: !input empfaenger_8
+  - variables:
+      ist_manuell: "{{ trigger.id == 'manuell' }}"
+      # Person, die den manuellen Aufruf ausgelöst hat (sonst leer)
+      manuell_person: >-
+        {% if trigger.id == 'manuell' and trigger.event.context.user_id %}
+          {{- states.person
+              | selectattr('attributes.user_id', 'defined')
+              | selectattr('attributes.user_id', 'eq', trigger.event.context.user_id)
+              | map(attribute='entity_id') | first | default('') -}}
+        {% endif %}
+      # modus "alle" = alle Räume, sonst nur die Räume der auslösenden Person
+      manuell_alle: "{{ trigger.id == 'manuell' and trigger.event.data.get('modus') == 'alle' }}"
+      # Alle geprüften Sensoren des Plant Managers
+      sensoren: >-
+        {% set muster = '.*_(moisture|conduct)$' if leitfaehigkeit else '.*_moisture$' %}
+        {{ states.sensor
+           | selectattr('entity_id', 'match', muster)
+           | selectattr('attributes.chevron_level', 'defined')
+           | map(attribute='entity_id') | list }}
+  - variables:
+      raeume: >-
+        {% set ns = namespace(r=[]) %}
+        {% for e in sensoren %}
+          {% set a = area_id(e) %}
+          {% if a and a not in ns.r %}{% set ns.r = ns.r + [a] %}{% endif %}
+        {% endfor %}
+        {{ ns.r | sort }}
+  - repeat:
+      for_each: "{{ raeume }}"
+      sequence:
+        - variables:
+            raum: "{{ repeat.item }}"
+        - variables:
+            zugeordnet: >-
+              {% set ns = namespace(p=[]) %}
+              {% for z in zuordnungen if raum in z.bereiche %}
+                {% set ns.p = ns.p + z.personen %}
+              {% endfor %}
+              {{ ns.p | unique | list }}
+            auffaellig: >-
+              {% set stufen = [-2] if nur_kritisch else [-2, -1] %}
+              {% set ns = namespace(l=[]) %}
+              {% for e in sensoren if area_id(e) == raum and state_attr(e, 'chevron_level') in stufen %}
+                {% set ns.l = ns.l + [e] %}
+              {% endfor %}
+              {{ ns.l }}
+        - variables:
+            personen: >-
+              {% if ist_manuell %}
+                {{ [manuell_person] if manuell_person and (manuell_alle or manuell_person in zugeordnet) else [] }}
+              {% else %}
+                {{ (zugeordnet + global) | unique | list }}
+              {% endif %}
+            nachricht: >-
+              {% set ns = namespace(km=[], kc=[], sm=[], sc=[]) %}
+              {% for e in auffaellig %}
+                {% set d = device_id(e) %}
+                {% set pflanze = device_attr(d, 'name_by_user') or device_attr(d, 'name') %}
+                {% set g = state_attr(e, 'limits') or {} %}
+                {% set soll = g.get('low2', g.get('min', 0)) | round(0) | int %}
+                {% set zeile = pflanze ~ ': ' ~ states(e) | float(0) | round(0) | int ~ ' < ' ~ soll ~ ' ' ~ state_attr(e, 'unit_of_measurement') %}
+                {% set feucht = e.endswith('_moisture') %}
+                {% if state_attr(e, 'chevron_level') == -2 %}
+                  {% if feucht %}{% set ns.km = ns.km + [zeile] %}{% else %}{% set ns.kc = ns.kc + [zeile] %}{% endif %}
+                {% else %}
+                  {% if feucht %}{% set ns.sm = ns.sm + [pflanze] %}{% else %}{% set ns.sc = ns.sc + [pflanze] %}{% endif %}
+                {% endif %}
+              {% endfor %}
+              {% set teile = [
+                '🚨💧 Kritisch: ' ~ ns.km | join(', ') if ns.km else '',
+                '🚨⚡ Kritisch: ' ~ ns.kc | join(', ') if ns.kc else '',
+                '⚠️💧 Unter Optimum: ' ~ ns.sm | join(', ') if ns.sm else '',
+                '⚠️⚡ Unter Optimum: ' ~ ns.sc | join(', ') if ns.sc else ''
+              ] | select | list %}
+              {{ teile | join('\n') if teile else '✅ Alle Pflanzen sind OK.' }}
+        - if:
+            - condition: template
+              value_template: "{{ personen | length > 0 and (auffaellig | length > 0 or alles_ok) }}"
+          then:
+            - repeat:
+                for_each: "{{ personen }}"
+                sequence:
+                  - action: "{{ aktion_vorlage | replace('{person}', repeat.item.split('.')[1]) }}"
+                    continue_on_error: true
+                    data:
+                      title: "{{ titel_vorlage | replace('{raum}', area_name(raum)) | replace('{datum}', now().strftime('%d.%m.%Y')) }}"
+                      message: "{{ nachricht }}"
+
+mode: parallel
+max: 3

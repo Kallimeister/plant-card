@@ -1,0 +1,195 @@
+{
+  "title": "Plant Manager",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "plant": {
+        "title": "Plant sensor found: {name}",
+        "description": "This sensor does not belong to a plant yet. Create the plant for it here.",
+        "data": {
+          "entry": "Entry",
+          "name": "Name",
+          "species": "Species (Latin name)",
+          "image_upload": "Upload picture",
+          "image_path": "Existing picture",
+          "location_note": "Location",
+          "src_moisture": "Moisture source",
+          "src_conduct": "Conductivity source",
+          "src_temp": "Temperature source",
+          "src_light": "Light source",
+          "src_battery": "Battery source"
+        },
+        "data_description": {
+          "species": "Type to search. An unknown species is looked up at Open Plantbook if access is set up in the settings.",
+          "image_upload": "JPEG, PNG, WebP or GIF. The picture is scaled down and stored in Home Assistant without the place where it was taken. It replaces the current picture.",
+          "image_path": "Picture from the picture folder or your own path, for example /local/plant-pictures/monstera.png. Clear it to remove the picture."
+        }
+      },
+      "plantbook": {
+        "title": "Choose a species from Open Plantbook",
+        "description": "{count} matches for \"{search}\". The limits of the species you choose are saved to your file of custom species. Source: [Open Plantbook]({url})",
+        "data": {
+          "pid": "Species"
+        },
+        "data_description": {
+          "pid": "Type to search."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Please enter a name.",
+      "species_required": "Please choose a species.",
+      "species_unknown": "This species is not known. Add it in the settings of the integration, or set up access to Open Plantbook there.",
+      "species_not_found": "Open Plantbook has no match for this.",
+      "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+      "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+      "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+      "plantbook_unreachable": "Open Plantbook cannot be reached right now.",
+      "picture_invalid": "This file is not a readable picture. Please choose a JPEG, PNG, WebP or GIF."
+    },
+    "abort": {
+      "already_configured": "This sensor is already in use or ignored.",
+      "already_in_progress": "This sensor is already being set up.",
+      "no_device": "The sensor no longer exists.",
+      "plant_added": "The plant \"{name}\" was added."
+    }
+  },
+  "config_subentries": {
+    "plant": {
+      "entry_type": "Plant",
+      "initiate_flow": {
+        "user": "Add plant",
+        "reconfigure": "Edit plant"
+      },
+      "step": {
+        "user": {
+          "title": "Add plant",
+          "description": "With a sensor device, name, location and sources are suggested. Without one, you enter everything by hand.",
+          "data": {
+            "source_device": "Sensor device"
+          }
+        },
+        "plant": {
+          "title": "Plant",
+          "data": {
+            "name": "Name",
+            "species": "Species (Latin name)",
+            "image_upload": "Upload picture",
+            "image_path": "Existing picture",
+            "location_note": "Location",
+            "src_moisture": "Moisture source",
+            "src_conduct": "Conductivity source",
+            "src_temp": "Temperature source",
+            "src_light": "Light source",
+            "src_battery": "Battery source"
+          },
+          "data_description": {
+            "species": "Type to search. An unknown species is looked up at Open Plantbook if access is set up in the settings.",
+            "image_upload": "JPEG, PNG, WebP or GIF. The picture is scaled down and stored in Home Assistant without the place where it was taken. It replaces the current picture.",
+            "image_path": "Picture from the picture folder or your own path, for example /local/plant-pictures/monstera.png. Clear it to remove the picture."
+          }
+        },
+        "plantbook": {
+          "title": "Choose a species from Open Plantbook",
+          "description": "{count} matches for \"{search}\". The limits of the species you choose are saved to your file of custom species. Source: [Open Plantbook]({url})",
+          "data": {
+            "pid": "Species"
+          },
+          "data_description": {
+            "pid": "Type to search."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Please enter a name.",
+        "species_required": "Please choose a species.",
+        "species_unknown": "This species is not known. Add it in the settings of the integration, or set up access to Open Plantbook there.",
+        "species_not_found": "Open Plantbook has no match for this.",
+        "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+        "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+        "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+        "plantbook_unreachable": "Open Plantbook cannot be reached right now.",
+        "picture_invalid": "This file is not a readable picture. Please choose a JPEG, PNG, WebP or GIF."
+      },
+      "abort": {
+        "reconfigure_successful": "The plant was saved."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Plant Manager",
+        "menu_options": {
+          "settings": "Settings",
+          "add_species": "Add or change a species"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "With free access to [Open Plantbook]({url}) you can search for species there and use their limits. Both fields are optional.",
+        "data": {
+          "custom_db_path": "File of custom species",
+          "image_base_dir": "Picture folder",
+          "plantbook_client_id": "Open Plantbook: client ID",
+          "plantbook_client_secret": "Open Plantbook: client secret"
+        }
+      },
+      "add_species": {
+        "title": "Add or change species",
+        "description": "Limits per metric. Empty fields are not checked.",
+        "data": {
+          "species": "Name of the species (Latin)",
+          "moisture_low1": "Moisture (%): low below",
+          "moisture_low2": "Moisture (%): critically low below",
+          "moisture_high1": "Moisture (%): high above",
+          "moisture_high2": "Moisture (%): critically high above",
+          "conduct_low1": "Conductivity (µS/cm): low below",
+          "conduct_low2": "Conductivity (µS/cm): critically low below",
+          "conduct_high1": "Conductivity (µS/cm): high above",
+          "conduct_high2": "Conductivity (µS/cm): critically high above",
+          "temp_low1": "Temperature (°C): low below",
+          "temp_low2": "Temperature (°C): critically low below",
+          "temp_high1": "Temperature (°C): high above",
+          "temp_high2": "Temperature (°C): critically high above",
+          "light_low1": "Light (lx): low below",
+          "light_low2": "Light (lx): critically low below",
+          "light_high1": "Light (lx): high above",
+          "light_high2": "Light (lx): critically high above"
+        }
+      }
+    },
+    "error": {
+      "species_required": "Please enter a species name.",
+      "custom_db_unreadable": "The file of custom species cannot be read and was not changed. Please check it for typos.",
+      "plantbook_auth": "Open Plantbook rejected the access. Please check client ID and client secret.",
+      "plantbook_rate_limit": "Open Plantbook does not accept more requests right now. Please try again later.",
+      "plantbook_unreachable": "Open Plantbook cannot be reached right now."
+    }
+  },
+  "issues": {
+    "custom_profiles_invalid": {
+      "title": "Errors in the file of custom plant species",
+      "description": "Invalid entries in `{path}` were skipped: {problems}. All other species keep working. Correct the file and reload the integration."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "moisture": {
+        "name": "Moisture"
+      },
+      "conduct": {
+        "name": "Conductivity"
+      },
+      "temp": {
+        "name": "Temperature"
+      },
+      "light": {
+        "name": "Light"
+      }
+    }
+  }
+}
