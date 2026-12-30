@@ -22,19 +22,19 @@ Turn your plant sensors into plants: Plant Manager combines the readings of a se
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### With the Marketplace (Home Assistant 2026.11 or later) or HACS
+### With the Marketplace
 
-1. Open the repository and install it. The Marketplace needs a connected GitHub account for repositories that are not in its catalog.
+There are two steps: the first button downloads the files, the second one sets up the integration.
 
-   [![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Kallimeister&repository=plant-card&category=integration)
+**Step 1: Download.** Open the repository in the Marketplace and download it, then restart Home Assistant. The Marketplace needs a connected GitHub account for repositories that are not in its catalog.
 
-2. Restart Home Assistant if it asks for it, then add the integration.
+[![Step 1: Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Kallimeister&repository=plant-card&category=integration)
 
-   [![Add the Plant Manager integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plant_manager)
+**Step 2: Set up, only after the restart.** Add the integration, then reload your browser once, so the card is available.
 
-3. Reload your browser once, so the card is available.
+[![Step 2: Add the Plant Manager integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plant_manager)
 
-If the button does not work: **Settings → Marketplace → Add from link**, enter `https://github.com/Kallimeister/plant-card` and choose the type **Integration**.
+If the first button does not work: **Settings → Marketplace → Add from link**, enter `https://github.com/Kallimeister/plant-card` and choose the type **Integration**.
 
 ### Manually
 

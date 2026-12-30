@@ -21,19 +21,19 @@ Aus Sensoren werden Pflanzen: Der Plant Manager fasst die Messwerte eines Pflanz
 
 ## Installation
 
-### Über den Marketplace (ab Home Assistant 2026.11) oder HACS
+### Über den Marketplace
 
-1. Repository öffnen und installieren. Für Repositorys außerhalb des Katalogs braucht der Marketplace ein verbundenes GitHub-Konto.
+Es sind zwei Schritte: Der erste Button lädt die Dateien herunter, der zweite richtet die Integration ein.
 
-   [![Dieses Repository im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Kallimeister&repository=plant-card&category=integration)
+**Schritt 1: Herunterladen.** Repository im Marketplace öffnen und herunterladen, danach Home Assistant neu starten. Für Repositorys außerhalb des Katalogs braucht der Marketplace ein verbundenes GitHub-Konto.
 
-2. Home Assistant neu starten, falls es dazu auffordert, und die Integration hinzufügen.
+[![Schritt 1: Dieses Repository im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Kallimeister&repository=plant-card&category=integration)
 
-   [![Integration Plant Manager hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plant_manager)
+**Schritt 2: Einrichten, erst nach dem Neustart.** Integration hinzufügen und danach den Browser einmal neu laden, damit die Karte verfügbar ist.
 
-3. Den Browser einmal neu laden, damit die Karte verfügbar ist.
+[![Schritt 2: Integration Plant Manager hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=plant_manager)
 
-Falls der Button nicht geht: **Einstellungen → Marketplace → Über Link hinzufügen**, `https://github.com/Kallimeister/plant-card` eintragen und den Typ **Integration** wählen.
+Falls der erste Button nicht geht: **Einstellungen → Marketplace → Über Link hinzufügen**, `https://github.com/Kallimeister/plant-card` eintragen und den Typ **Integration** wählen.
 
 ### Von Hand
 
